@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guess the Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,900;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="range-pill">1 — 100</div>
+      <h1>Guess the<br><em>number.</em></h1>
+      <p class="subtitle">I'm thinking of a number. Can you find it?</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Attempts row -->
+    <div class="attempts-row">
+      <span class="attempts-label-text">Attempts</span>
+      <div class="attempts-value">
+        <span id="attempts-count">0</span>
+        <span class="attempts-unit">guesses</span>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-group">
+      <input
+        type="number"
+        id="guess-input"
+        placeholder="Enter a number…"
+        min="1"
+        max="100"
+        autofocus
+      />
+      <button id="guess-btn" onclick="submitGuess()">Guess</button>
+    </div>
+
+    <!-- Result message -->
+    <div id="result-box" class="result-box hidden">
+      <p id="result-message"></p>
+    </div>
+
+    <!-- Hint slider section -->
+    <div class="hint-section">
+      <div class="hint-labels">
+        <span>1</span>
+        <span>100</span>
+      </div>
+      <div class="hint-track" id="hint-bar">
+        <div class="hint-fill" id="hint-fill"></div>
+        <div class="hint-thumb" id="hint-thumb"></div>
+        <span class="hint-value-label hidden" id="hint-label"></span>
+      </div>
+    </div>
+
+    <!-- Restart -->
+    <button id="restart-btn" onclick="restartGame()">↺ New game</button>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
